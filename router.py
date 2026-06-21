@@ -24,7 +24,7 @@ logger = logging.getLogger(__name__)
 
 # Dashboard Endpoint: Aggregated Concurrency [cite: 411-412]
 @router.get("/overall_counts")
-async def read_overall_counts(db: Session = Depends(database.get_db)):
+async def read_overall_counts(db: Session = Depends(get_db)):
     start_time = time.time()
     logger.info("Starting concurrent overall_counts tasks") # [cite: 449]
 
